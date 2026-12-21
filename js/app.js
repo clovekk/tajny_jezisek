@@ -220,6 +220,10 @@ function addException() {
 
   invalidateDraw();
 
+  // Resetování obou výběrů na výchozí hodnotu
+  $("giver").value = "";
+  $("receiver").value = "";
+
   render();
 }
 
