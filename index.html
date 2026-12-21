@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d25">
+  <meta name="description" content="Vánoční aplikace pro tajné losování dárků.">
+  <title>Tajný Ježíšek 2026 🎄</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/draw.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="tree">🎄</div>
+  <div class="eyebrow">Vánoční tradice pokračuje</div>
+  <h1>Tajný Ježíšek</h1>
+  <div class="subtitle">Malá radost, velké překvapení. Vánoce 2026.</div>
+</header>
+
+<main>
+  <div class="countdown" aria-label="Odpočet do Vánoc">
+    <div class="time"><strong id="days">000</strong><span>Dní</span></div>
+    <div class="time"><strong id="hours">00</strong><span>Hodin</span></div>
+    <div class="time"><strong id="minutes">00</strong><span>Minut</span></div>
+    <div class="time"><strong id="seconds">00</strong><span>Sekund</span></div>
+  </div>
+
+  <section class="section">
+    <h2><small>01 / ORGANIZACE</small>Účastníci 🎁</h2>
+    <p>Přidejte všechny, kteří se chtějí zapojit do vánočního překvapení.</p>
+    <div class="row-input">
+      <input id="nameInput" maxlength="40" placeholder="Jméno účastníka..." aria-label="Jméno účastníka">
+      <button class="primary" id="addPerson">Přidat +</button>
+    </div>
+    <div id="people" class="people"></div>
+    <p class="muted" id="peopleCount">Zatím žádní účastníci.</p>
+  </section>
+
+  <section class="section">
+    <h2><small>02 / INDIVIDUÁLNÍ NASTAVENÍ</small>Zakázané dvojice 🔒</h2>
+    <p>Nastavte, kdo nesmí obdarovat koho.</p>
+    <div class="exception-form">
+      <select id="giver" aria-label="Kdo nesmí losovat"></select>
+      <select id="receiver" aria-label="Koho nesmí vylosovat"></select>
+      <button class="secondary" id="addException">Přidat výjimku</button>
+    </div>
+    <div id="exceptions"></div>
+  </section>
+
+  <section class="section">
+    <h2><small>03 / VÁNOČNÍ LOSOVÁNÍ</small>Osud je v rukou Ježíška ✨</h2>
+    <p>Po dokončení seznamu a výjimek spusťte losování.</p>
+    <div class="actions">
+      <button class="primary" id="draw">🎲 Vylosovat dvojice</button>
+      <button class="danger" id="resetDraw">Zrušit losování</button>
+    </div>
+    <div class="status" id="drawStatus" role="status">Zatím nebylo losováno.</div>
+  </section>
+
+  <section class="section">
+    <h2><small>04 / SOUKROMÉ ODHALENÍ</small>Komu uděláš radost? 🎅</h2>
+    <p>Vyberte své jméno a odhalte své tajné vánoční překvapení.</p>
+    <div class="reveal-form">
+      <select id="revealName" aria-label="Vyber své jméno">
+        <option value="">Vyber své jméno...</option>
+      </select>
+      <button class="primary" id="reveal">Odhalit můj dárek</button>
+    </div>
+
+    <div id="gift" class="gift" aria-live="polite">
+      <div class="gift-icon">🎁</div>
+      <p>Tvým vánočním překvapením je...</p>
+      <div class="recipient" id="recipient"></div>
+      <p>Teď už jen připrav něco krásného!</p>
+      <button id="copyMessage">Zkopírovat vzkaz</button>
+      <button id="hideGift" class="gift-hide">Skrýt a předat dál</button>
+    </div>
+    <div class="status" id="revealStatus" role="status"></div>
+  </section>
+
+  <section class="section rules">
+    <h2><small>05 / VÁNOČNÍ DOHODA</small>Pravidla výměny dárků 🎄</h2>
+    <p><strong>1. Radost je důležitější než cena.</strong> Dárek vybírejte s ohledem na obdarovaného. Nemusí být drahý – důležitý je nápad, osobní přístup a radost, kterou přinese.</p>
+    <p><strong>2. Tajemství musí zůstat tajemstvím.</strong> Nikomu neprozrazujte, koho jste si vylosovali. Překvapení odhalte až při společném předávání dárků.</p>
+    <p><strong>3. Myslete na všechny.</strong> Každý účastník připraví jeden dárek a každý jeden dárek obdrží. Dodržujte domluvený rozpočet a užijte si společné Vánoce.</p>
+  </section>
+</main>
+
+<footer>
+  Vyrobeno s ❤️ pro Vánoce 2026<br><br>
+  Autor: <span>Adam Dluhoš</span> · Rok 2026<br>
+  AI nástroj: GPT-6 · Přibližný počet promptů: 2
+</footer>
+
+</body>
+</html>
