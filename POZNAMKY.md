@@ -2,7 +2,7 @@
 
 ## Použitý AI nástroj
 - Model: OpenAI GPT-6
-- Počet promptů: 2
+- Počet promptů: 3
 - Technologie: HTML5, CSS3, JavaScript
 - Externí knihovny: žádné
 
@@ -40,6 +40,12 @@ Stahování hotových projektů z GitHubu, CodePenu a podobných zdrojů.
 
 ### 2.
 Spíš to rozděl do samostatných souborů - index.html, css/style.css a js soubory do složky js/
+
+### 3.
+Tak jo, první commit v1 je hotov. Teď bych měl pár návrhů pro úpravu stránky: 
+1. Poté co jsou dvojice vylosované bych nějak výrazněji upozornil uživatele na to, že to proběhlo, ta aktuální pouhá změna textu pod tlačítkem mi přijde pro některé lidi poněkud přehlédnutelná.
+2. Tohle není nutné a tak mě zajímá i tvůj názor na to, ale při přidávání zakázaných párů by mi přišlo fajn kdyby se ten dropdown kde se účastníci vybírají po přidání té dvojice nastavil sám zase na tu defaultní hodnotu.
+3. Chtěl bych abys do css přidal také prvky responzivního designu, jako je dark color scheme, light color scheme, more contrast mode, a také pokud je to potřeba aby stránka dohromady měla 3 různá zobrazení podle velikosti displeje (mobil, tablet, počítač) - všiml jsem si taky že po odhalení toho koho má člověk obdarovat jsou tlačítka "zkopírovat odkaz" a "skrýt a předat dál" hned pod sebou bez jakékoliv mezery a taky vzájemně nevycentrovaná takže to působí trochu neohrabaně
 
 ## Struktura projektu
 

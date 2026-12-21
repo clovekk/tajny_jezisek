@@ -59,7 +59,19 @@
       <button class="primary" id="draw">🎲 Vylosovat dvojice</button>
       <button class="danger" id="resetDraw">Zrušit losování</button>
     </div>
-    <div class="status" id="drawStatus" role="status">Zatím nebylo losováno.</div>
+    <div
+        class="draw-status"
+        id="drawStatus"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        >
+        <span class="draw-status-icon">🎄</span>
+        <div>
+            <strong>Zatím nebylo losováno</strong>
+            <p>Nejprve připravte seznam účastníků a spusťte losování.</p>
+        </div>
+    </div>
   </section>
 
   <section class="section">
@@ -94,7 +106,7 @@
 <footer>
   Vyrobeno s ❤️ pro Vánoce 2026<br><br>
   Autor: <span>Adam Dluhoš</span> · Rok 2026<br>
-  AI nástroj: GPT-6 · Přibližný počet promptů: 2
+  AI nástroj: GPT-6 · Počet promptů: 3
 </footer>
 
 </body>

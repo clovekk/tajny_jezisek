@@ -337,3 +337,55 @@ footer span {
     font-size: 25px;
   }
 }
+/* Stav losování */
+.draw-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 17px;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+  transition: background .25s, border-color .25s;
+}
+
+.draw-status.success {
+  background: rgba(58, 135, 85, .17);
+  border: 1px solid #65b77c;
+  box-shadow: 0 0 22px rgba(101,183,124,.12);
+}
+
+.draw-status-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(229,189,112,.15);
+  color: var(--gold);
+  font: bold 23px Arial, sans-serif;
+}
+
+.draw-status.success .draw-status-icon {
+  background: #65b77c;
+  color: #102d25;
+}
+
+.draw-status strong {
+  display: block;
+  font: bold 16px Arial, sans-serif;
+  color: var(--cream);
+  margin: 2px 0 6px;
+}
+
+.draw-status p {
+  margin: 0 0 7px;
+  font: 13px/1.6 Arial, sans-serif;
+}
+
+.draw-status small {
+  color: var(--gold);
+  font: 12px Arial, sans-serif;
+}

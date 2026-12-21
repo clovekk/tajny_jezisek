@@ -3,6 +3,40 @@
 
 const $ = id => document.getElementById(id);
 
+// Výchozí stav oznámení o losování
+function showDrawStatus(type, title, message, icon = "🎄") {
+  const status = $("drawStatus");
+
+  status.className = "draw-status" + (type ? " " + type : "");
+
+  status.innerHTML = "";
+
+  const statusIcon = document.createElement("span");
+  statusIcon.className = "draw-status-icon";
+  statusIcon.textContent = icon;
+
+  const content = document.createElement("div");
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const description = document.createElement("p");
+  description.textContent = message;
+
+  content.append(heading, description);
+
+  if (type === "success") {
+    const note = document.createElement("small");
+    note.textContent =
+      "🔒 Výsledky zůstávají skryté až do individuálního odhalení.";
+
+    content.append(note);
+  }
+
+  status.append(statusIcon, content);
+}
+
+// Zneplatnění předchozího losování
 function invalidateDraw() {
   state.assignments = {};
   state.revealed = [];
@@ -10,12 +44,17 @@ function invalidateDraw() {
   save();
 
   $("gift").style.display = "none";
-  $("drawStatus").textContent =
-    "Změna nastavení zrušila předchozí losování.";
-
+  $("recipient").textContent = "";
   $("revealStatus").textContent = "";
+
+  showDrawStatus(
+    "",
+    "Losování není aktuální",
+    "Změna nastavení zrušila předchozí losování."
+  );
 }
 
+// Vykreslení účastníků, výjimek a výběrových polí
 function render() {
   $("people").innerHTML = "";
 
@@ -40,6 +79,7 @@ function render() {
   $("peopleCount").textContent =
     "Počet účastníků: " + state.people.length;
 
+  // Naplnění výběrových polí
   ["giver", "receiver", "revealName"].forEach(id => {
     const select = $(id);
     const old = select.value;
@@ -68,6 +108,7 @@ function render() {
     }
   });
 
+  // Vykreslení zakázaných dvojic
   $("exceptions").innerHTML = "";
 
   state.exceptions.forEach((ex, index) => {
@@ -82,6 +123,7 @@ function render() {
 
     btn.addEventListener("click", () => {
       state.exceptions.splice(index, 1);
+
       invalidateDraw();
       render();
     });
@@ -90,15 +132,28 @@ function render() {
     $("exceptions").append(div);
   });
 
+  // Kontrola stavu losování
   const valid =
     state.people.length >= 2 &&
     Object.keys(state.assignments).length === state.people.length;
 
-  $("drawStatus").textContent = valid
-    ? "Losování je připraveno. Rozdejte zařízení účastníkům."
-    : "Zatím nebylo úspěšně vylosováno.";
+  if (valid) {
+    showDrawStatus(
+      "success",
+      "Losování úspěšně dokončeno!",
+      "Všechny dvojice byly úspěšně vylosovány. Každý účastník má právě jednoho obdarovávaného.",
+      "✓"
+    );
+  } else if (Object.keys(state.assignments).length === 0) {
+    showDrawStatus(
+      "",
+      "Zatím nebylo losováno",
+      "Nejprve připravte seznam účastníků a spusťte losování."
+    );
+  }
 }
 
+// Přidání účastníka
 function addPerson() {
   const name = $("nameInput").value.trim();
 
@@ -106,9 +161,11 @@ function addPerson() {
     return alert("Zadejte jméno účastníka.");
   }
 
-  if (state.people.some(
-    p => p.toLocaleLowerCase("cs") === name.toLocaleLowerCase("cs")
-  )) {
+  if (
+    state.people.some(
+      p => p.toLocaleLowerCase("cs") === name.toLocaleLowerCase("cs")
+    )
+  ) {
     return alert("Toto jméno už v seznamu je.");
   }
 
@@ -117,9 +174,11 @@ function addPerson() {
   invalidateDraw();
 
   $("nameInput").value = "";
+
   render();
 }
 
+// Odebrání účastníka
 function removePerson(name) {
   if (!confirm("Opravdu odebrat účastníka " + name + "?")) {
     return;
@@ -132,9 +191,11 @@ function removePerson(name) {
   );
 
   invalidateDraw();
+
   render();
 }
 
+// Přidání zakázané dvojice
 function addException() {
   const from = $("giver").value;
   const to = $("receiver").value;
@@ -144,32 +205,45 @@ function addException() {
   }
 
   if (from === to) {
-    return alert("Účastník nemůže být zakázanou dvojicí sám sobě.");
+    return alert(
+      "Účastník nemůže být zakázanou dvojicí sám sobě."
+    );
   }
 
-  if (state.exceptions.some(e => e.from === from && e.to === to)) {
+  if (
+    state.exceptions.some(e => e.from === from && e.to === to)
+  ) {
     return alert("Tato výjimka už existuje.");
   }
 
   state.exceptions.push({ from, to });
 
   invalidateDraw();
+
   render();
 }
 
+// Spuštění losování
 function makeDraw() {
   if (state.people.length < 2) {
-    return alert("Pro losování jsou potřeba alespoň dva účastníci.");
+    return alert(
+      "Pro losování jsou potřeba alespoň dva účastníci."
+    );
   }
 
   if (
     state.revealed.length > 0 &&
-    !confirm("Nové losování smaže dosavadní odhalení. Pokračovat?")
+    !confirm(
+      "Nové losování smaže dosavadní odhalení. Pokračovat?"
+    )
   ) {
     return;
   }
 
-  const result = createDraw(state.people, state.exceptions);
+  const result = createDraw(
+    state.people,
+    state.exceptions
+  );
 
   if (!result) {
     return alert(
@@ -184,18 +258,27 @@ function makeDraw() {
   save();
 
   $("gift").style.display = "none";
+  $("recipient").textContent = "";
   $("revealStatus").textContent = "";
-  $("drawStatus").textContent =
-    "Losování úspěšně dokončeno. Každý má právě jednoho obdarovávaného.";
+
+  showDrawStatus(
+    "success",
+    "Losování úspěšně dokončeno!",
+    "Všechny dvojice byly úspěšně vylosovány. Každý účastník má právě jednoho obdarovávaného.",
+    "✓"
+  );
 
   render();
 }
 
+// Odhalení výsledku
 function reveal() {
   const name = $("revealName").value;
 
-  if (Object.keys(state.assignments).length !== state.people.length ||
-      state.people.length < 2) {
+  if (
+    Object.keys(state.assignments).length !== state.people.length ||
+    state.people.length < 2
+  ) {
     return alert("Nejdříve je potřeba vylosovat dvojice.");
   }
 
@@ -208,12 +291,14 @@ function reveal() {
   }
 
   $("recipient").textContent = state.assignments[name];
+
   $("gift").style.display = "block";
 
   $("revealStatus").textContent =
     "Výsledek je zobrazen. Po přečtení jej skryjte.";
 }
 
+// Skrytí výsledku a předání zařízení
 function hideGift() {
   const name = $("revealName").value;
 
@@ -234,11 +319,14 @@ function hideGift() {
     "Výsledek skryt. Zařízení může převzít další účastník.";
 }
 
+// Kopírování vzkazu
 async function copyMessage() {
   const name = $("revealName").value;
   const recipient = $("recipient").textContent;
 
-  if (!name || !recipient) return;
+  if (!name || !recipient) {
+    return;
+  }
 
   const message =
     "Ahoj! Na Tajného Ježíška jsem si vylosoval/a právě tebe, " +
@@ -247,14 +335,19 @@ async function copyMessage() {
 
   try {
     await navigator.clipboard.writeText(message);
-    $("revealStatus").textContent = "Vzkaz byl zkopírován.";
+
+    $("revealStatus").textContent =
+      "Vzkaz byl zkopírován.";
   } catch (error) {
     const area = document.createElement("textarea");
+
     area.value = message;
     document.body.append(area);
+
     area.select();
 
     const success = document.execCommand("copy");
+
     area.remove();
 
     $("revealStatus").textContent = success
@@ -263,8 +356,13 @@ async function copyMessage() {
   }
 }
 
+// Zrušení losování
 function resetDraw() {
-  if (!confirm("Opravdu zrušit celé losování a všechna odhalení?")) {
+  if (
+    !confirm(
+      "Opravdu zrušit celé losování a všechna odhalení?"
+    )
+  ) {
     return;
   }
 
@@ -277,14 +375,22 @@ function resetDraw() {
   $("recipient").textContent = "";
   $("revealStatus").textContent = "";
 
+  showDrawStatus(
+    "",
+    "Losování bylo zrušeno",
+    "Můžete upravit účastníky nebo výjimky a spustit nové losování."
+  );
+
   render();
 }
 
-// Události tlačítek
+// Registrace událostí
 $("addPerson").addEventListener("click", addPerson);
 
 $("nameInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") addPerson();
+  if (event.key === "Enter") {
+    addPerson();
+  }
 });
 
 $("addException").addEventListener("click", addException);
