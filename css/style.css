@@ -603,18 +603,48 @@ footer span {
 }
 
 
-/* ==========================================
-   MOBILNÍ ZAŘÍZENÍ
-========================================== */
+
+/* ==================================
+   MOBILNÍ TELEFONY – do 600 px
+================================== */
 
 @media (max-width: 600px) {
-
   header {
-    padding-top: 55px;
+    padding: 50px 16px 25px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  main {
+    width: 94%;
   }
 
   .section {
-    padding: 19px;
+    padding: 18px;
+    margin-bottom: 15px;
+  }
+
+  .countdown {
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .time {
+    padding: 13px 3px;
+  }
+
+  .time strong {
+    font-size: 23px;
+  }
+
+  .time span {
+    font-size: 9px;
+  }
+
+  .row-input {
+    flex-direction: column;
   }
 
   .exception-form {
@@ -625,14 +655,84 @@ footer span {
     grid-template-columns: 1fr;
   }
 
-  .countdown {
-    gap: 6px;
+  .actions {
+    flex-direction: column;
   }
 
-  .time strong {
-    font-size: 25px;
+  .actions button {
+    width: 100%;
+  }
+
+  .gift .recipient {
+    font-size: 29px;
+    overflow-wrap: anywhere;
+  }
+
+  .gift button {
+    display: block;
+    width: 100%;
+    margin: 8px 0 0 !important;
+  }
+
+  footer {
+    padding: 30px 15px;
+    line-height: 1.8;
   }
 }
+
+/* ==================================
+   TABLETY – 601 až 900 px
+================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  main {
+    width: 90%;
+    max-width: 850px;
+  }
+
+  header {
+    padding: 55px 25px 30px;
+  }
+
+  .section {
+    padding: 23px;
+  }
+
+  .exception-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .exception-form button {
+    grid-column: 1 / -1;
+  }
+
+  .countdown {
+    max-width: 600px;
+  }
+}
+
+/* ==================================
+   POČÍTAČE – nad 900 px
+================================== */
+
+@media (min-width: 901px) {
+  main {
+    width: min(1050px, 90%);
+  }
+
+  .section {
+    padding: 28px;
+  }
+
+  .countdown {
+    max-width: 650px;
+  }
+
+  header {
+    padding-top: 70px;
+  }
+}
+
 
 /* Režim zvýšeného kontrastu */
 @media (prefers-contrast: more) {
