@@ -633,3 +633,44 @@ footer span {
     font-size: 25px;
   }
 }
+
+/* Režim zvýšeného kontrastu */
+@media (prefers-contrast: more) {
+  :root {
+    --border: currentColor;
+    --muted: var(--cream);
+  }
+
+  .section,
+  .time,
+  .person,
+  .exception,
+  .draw-status {
+    border-width: 2px;
+  }
+
+  input,
+  select,
+  button {
+    border: 2px solid currentColor;
+  }
+
+  .muted,
+  p,
+  .subtitle,
+  footer {
+    opacity: 1;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .draw-status.success {
+    border: 3px solid currentColor;
+    box-shadow: none;
+  }
+}
