@@ -47,6 +47,9 @@ Tak jo, první commit v1 je hotov. Teď bych měl pár návrhů pro úpravu str�
 2. Tohle není nutné a tak mě zajímá i tvůj názor na to, ale při přidávání zakázaných párů by mi přišlo fajn kdyby se ten dropdown kde se účastníci vybírají po přidání té dvojice nastavil sám zase na tu defaultní hodnotu.
 3. Chtěl bych abys do css přidal také prvky responzivního designu, jako je dark color scheme, light color scheme, more contrast mode, a také pokud je to potřeba aby stránka dohromady měla 3 různá zobrazení podle velikosti displeje (mobil, tablet, počítač) - všiml jsem si taky že po odhalení toho koho má člověk obdarovat jsou tlačítka "zkopírovat odkaz" a "skrýt a předat dál" hned pod sebou bez jakékoliv mezery a taky vzájemně nevycentrovaná takže to působí trochu neohrabaně
 
+## Testy
+Kontrolu jsem prováděl ručně a nenašel jsem nic co by podle zadání bylo potřeba změnit.
+
 ## Struktura projektu
 
 - index.html – struktura stránky
